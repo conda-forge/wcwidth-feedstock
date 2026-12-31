@@ -2,11 +2,9 @@
 schema_version: 1
 
 context:
-  version: "0.9.6"
+  version: "0.9.7"
   # a known-not-minimum python
   python_check_max: "3.14"
-  # remove undiscoverable tests
-  unlink_tests: test_check_release.py
   # skip tests of repo files
   pytest_k: |-
     not (cmake_and_setuptools_source_lists_parity or version_matches)
@@ -17,7 +15,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/w/wcwidth/wcwidth-${{ version }}.tar.gz
-  sha256: 17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c
+  sha256: 162be8bf3bde0e5400e0bac6de3ae27a2b817d9fe6c64f31586b1c6a3cf7d17a
 
 build:
   number: 0
@@ -86,7 +84,6 @@ tests:
             - abi3audit
             - python ${{ python_min }}.*
     script:
-      - python -c "import os; [os.unlink(f'tests/{p}') for p in '''${{ unlink_tests }}'''.split()]"
       - pytest -vv --tb=long --color=yes -k "${{ pytest_k }}"
       - if: is_abi3
         then:
